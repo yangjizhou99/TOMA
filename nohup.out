@@ -1,0 +1,24 @@
+
+> pixel-pet@0.1.0 dev /workspaces/petgame/pixel-pet
+> next dev --turbopack
+
+   ▲ Next.js 15.4.6 (Turbopack)
+   - Local:        http://localhost:3000
+   - Network:      http://10.0.0.239:3000
+
+ ✓ Starting...
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+ ✓ Ready in 2.1s
+ ○ Compiling / ...
+ ✓ Compiled / in 5.9s
+ GET / 200 in 6571ms
+ ○ Compiling /favicon.ico ...
+ ✓ Compiled /favicon.ico in 704ms
+ GET /favicon.ico?favicon.45db1c09.ico 200 in 1104ms
+ GET / 200 in 185ms
+ ELIFECYCLE  Command failed.
+[?25h
