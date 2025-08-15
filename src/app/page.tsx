@@ -1,12 +1,37 @@
-import Image from "next/image";
+"use client"
+
+import { usePetStore } from '../state/petStore'
+import { StatBar } from '../components/StatBar'
+import { ActionPad } from '../components/ActionPad'
 
 export default function Home() {
+  const { pet, reset } = usePetStore()
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-24">
-      <h1 className="text-4xl font-bold mb-8">Pixel Pet</h1>
-      <p className="text-lg text-center max-w-2xl">
-        一個簡單的像素風格寵物養成遊戲，照顧你的虛擬寵物，看著它成長！
-      </p>
+    <main className="flex min-h-screen flex-col items-center p-8">
+      <h1 className="text-3xl font-bold mb-6">Pixel Pet</h1>
+      
+      <div className="mb-4">
+        <p>Species: {pet.species}</p>
+        <p>Stage: {pet.stage}</p>
+        <p>Status: {pet.isSleeping ? 'Sleeping' : 'Awake'}</p>
+      </div>
+
+      <div className="w-full max-w-md mb-6">
+        <StatBar label="Hunger" value={pet.hunger} testId="stat-hunger" />
+        <StatBar label="Hygiene" value={pet.hygiene} testId="stat-hygiene" />
+        <StatBar label="Fun" value={pet.fun} testId="stat-fun" />
+        <StatBar label="Energy" value={pet.energy} testId="stat-energy" />
+      </div>
+
+      <ActionPad />
+
+      <button 
+        className="mt-8 px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600"
+        onClick={() => reset(Date.now())}
+      >
+        Reset
+      </button>
     </main>
-  );
+  )
 }
